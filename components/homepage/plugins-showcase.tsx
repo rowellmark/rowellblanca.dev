@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { SEO_WORDPRESS_URL } from "@/lib/seo-plugin";
 import { SplitText } from "@/components/ui/split-text";
 import { LoginPreview, SerpPreview } from "@/components/plugins/plugin-previews";
 import { PluginsCta } from "@/components/plugins/plugins-cta";
@@ -91,7 +92,7 @@ export function PluginsShowcase() {
                         {/* Whole-card click target (kept separate from the animated button) */}
                         <Link href={SEO_PLUGIN_HREF} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-[1] rounded-[inherit]" />
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <span className="font-mono text-xs uppercase tracking-[0.08em] text-amber-400">SEO engine · v1.0.0</span>
+                            <span className="font-mono text-xs uppercase tracking-[0.08em] text-amber-400">SEO · Now on WordPress.org</span>
                             <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">WP 5.8+ · PHP 7.4+ · GPLv2</span>
                         </div>
                         <div className="flex flex-col gap-3">
@@ -103,6 +104,7 @@ export function PluginsShowcase() {
                         </div>
                         <SerpPreview />
                         <FeatureList items={SEO_FEATURES} />
+                        <a href={SEO_WORDPRESS_URL} target="_blank" rel="noopener noreferrer" className="motion-btn relative z-[2] inline-flex min-h-[52px] items-center justify-center gap-3 self-start rounded-full bg-amber-500 px-6 font-bold text-brand-ink hover:bg-amber-400">Get it on WordPress.org <span aria-hidden="true">↗</span></a>
                         <Link
                             href={SEO_PLUGIN_HREF}
                             aria-label="Know more about BuildForUser SEO"

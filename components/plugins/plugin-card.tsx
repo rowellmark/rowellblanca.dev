@@ -31,6 +31,11 @@ export function PluginCard({ plugin, compact = false }: { plugin: PluginEntry; c
           ))}
         </ul>
       )}
+      {plugin.wordpressUrl && (
+        <a href={plugin.wordpressUrl} target="_blank" rel="noopener noreferrer" className="motion-btn relative z-[2] inline-flex min-h-[52px] items-center justify-center gap-3 self-start rounded-full bg-amber-500 px-6 font-bold text-brand-ink hover:bg-amber-400">
+          Get it on WordPress.org <span aria-hidden="true">↗</span>
+        </a>
+      )}
       <Link
         href={plugin.href}
         aria-label={`Know more about ${plugin.name}`}

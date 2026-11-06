@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { SEO_WORDPRESS_URL } from "@/lib/seo-plugin";
 import { ContactModal } from "@/components/ui/contact-modal";
 import { TechGalaxy } from "@/components/homepage/tech-galaxy";
 
@@ -141,16 +142,16 @@ export function Hero() {
                                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">Senior engineer · 12+ yrs</span>
                             </span>
                         </div>
-                        <Link
-                            href="/plugins/buildforuser-seo"
+                        <a
+                            href={SEO_WORDPRESS_URL} target="_blank" rel="noopener noreferrer"
                             className="motion-float group absolute right-6 top-8 flex flex-col gap-1 rounded-2xl bg-white text-brand-ink py-3.5 px-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] [animation-delay:-3s]"
                         >
-                            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-brand-slate">Just launched</span>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-brand-slate">Now on WordPress.org</span>
                             <span className="font-extrabold text-sm">
-                                BuildForUser SEO <span className="text-amber-600">v1.0</span>{" "}
+                                BuildForUser SEO <span className="text-amber-600">Free</span>{" "}
                                 <span className="inline-block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" aria-hidden="true">→</span>
                             </span>
-                        </Link>
+                        </a>
                     </div>
                 </div>
 

@@ -1,4 +1,5 @@
 import type { PortfolioProject } from '@/components/ui/portfolio-card';
+import { SEO_WORDPRESS_URL } from '@/lib/seo-plugin';
 
 export type PluginCategory = 'SEO' | 'AI' | 'CRM' | 'Security' | 'Developer tools';
 export type PluginPreview = 'serp' | 'login' | 'chat' | 'kanban' | 'schema';
@@ -13,6 +14,7 @@ export interface PluginEntry {
   /** Detail page: a dedicated plugin page or the project's case study. */
   href: string;
   meta?: string;
+  wordpressUrl?: string;
 }
 
 /**
@@ -76,11 +78,12 @@ export const STANDALONE_PLUGINS: PluginEntry[] = [
   {
     key: 'buildforuser-seo',
     name: 'BuildForUser SEO',
-    tagline: 'An all-in-one SEO engine with live SERP previews, multi-keyword audits, XML sitemaps and redirects, with no paywalls.',
+    tagline: 'Free WordPress SEO tools for metadata, search previews, content checks, XML sitemaps, redirects and llms.txt. Optional AI uses your own provider key.',
     category: 'SEO',
     preview: 'serp',
     href: '/plugins/buildforuser-seo',
-    meta: 'v1.0.0 · WP 5.8+ · PHP 7.4+',
+    meta: 'On WordPress.org · Free plugin',
+    wordpressUrl: SEO_WORDPRESS_URL,
     features: [
       'Live Google, Facebook & X previews with a pixel-width meter',
       'Primary + up to 5 secondary keyphrase audit',

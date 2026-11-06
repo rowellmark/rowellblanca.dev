@@ -18,85 +18,201 @@ interface Screenshot {
 
 const SCREENSHOTS: Screenshot[] = [
     {
-        id: 'serp-preview',
-        tab: 'SERP & pixel meter',
-        title: 'Live multi-platform SERP & social simulator',
-        badge: 'Desktop & mobile preview',
-        description:
-            "Real-time Google snippet preview with HTML5 Canvas pixel-width measurement against Google's 600px desktop truncation limit, so titles never get cut off after publishing.",
-        src: '/images/plugins/buildforuser-seo/serp-preview.jpg',
-        highlights: [
-            'HTML5 Canvas 600px title truncation measurement',
-            'Instant toggle: Google desktop vs Google mobile',
-            'Facebook OpenGraph & Twitter / X card simulators',
-            'Live character & pixel gauges with safety zones',
+        "id": "serp-preview",
+        "tab": "Search previews",
+        "title": "Write metadata and preview your search result",
+        "badge": "Search & social previews",
+        "description": "Edit SEO titles, descriptions, and focus keywords with desktop, mobile, and social card previews. The pixel meter estimates title width; search engines may display different snippets.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-1.png",
+        "highlights": [
+            "Google desktop and mobile previews",
+            "Facebook and Twitter / X cards",
+            "Title width and character gauges",
+            "Primary keyword and related phrase checks"
         ],
-        metrics: [
-            { label: 'Measurement', value: 'Canvas pixels' },
-            { label: 'Desktop cutoff', value: '600px' },
-            { label: 'Platforms', value: '4 previews' },
-        ],
+        "metrics": [
+            {
+                "label": "Related phrases",
+                "value": "Up to 5"
+            },
+            {
+                "label": "Preview",
+                "value": "Demo content"
+            },
+            {
+                "label": "API key",
+                "value": "Not required"
+            }
+        ]
     },
     {
-        id: 'content-audit',
-        tab: 'Content audit & LSI',
-        title: 'Deep on-page audit & multi-keyword matrix',
-        badge: 'Audit & readability',
-        description:
-            'Audit a primary focus keyphrase plus up to five secondary/LSI keyphrases, validate the H1–H6 heading tree and score readability while you write.',
-        src: '/images/plugins/buildforuser-seo/content-audit.jpg',
-        highlights: [
-            'Primary keyword + up to 5 secondary/LSI keyphrases',
-            'Placement pills: title, slug, description, intro, headings',
-            'H1–H6 hierarchy validator (catches skipped levels)',
-            'Flesch reading ease & transition-word density',
+        "id": "content-audit",
+        "tab": "Content checks",
+        "title": "Review headings, readability, and internal links",
+        "badge": "On-page content audit",
+        "description": "Inspect your article with heading structure, keyword placement, readability indicators, and internal link checks. Scores are editing guidance rather than ranking predictions.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-2.png",
+        "highlights": [
+            "Heading hierarchy from H1 to H6",
+            "Primary keyword placement checks",
+            "Reading ease and sentence indicators",
+            "Image alt text and internal link checks"
         ],
-        metrics: [
-            { label: 'LSI keyphrases', value: 'Up to 5' },
-            { label: 'Headings', value: 'H1–H6 tree' },
-            { label: 'Readability', value: 'Flesch' },
-        ],
+        "metrics": [
+            {
+                "label": "Headings",
+                "value": "H1–H6"
+            },
+            {
+                "label": "Content",
+                "value": "Fictional demo"
+            },
+            {
+                "label": "Analysis",
+                "value": "Local"
+            }
+        ]
     },
     {
-        id: 'sitemaps-config',
-        tab: 'Sitemaps & llms.txt',
-        title: 'Multi-part XML sitemaps & AI search feeds',
-        badge: 'Index & AI crawlers',
-        description:
-            'A dynamic sitemap index with dedicated sub-sitemaps for posts, pages, categories, custom post types, news and video — plus /llms.txt manifests for AI search bots.',
-        src: '/images/plugins/buildforuser-seo/sitemaps-config.jpg',
-        highlights: [
-            'Dynamic /sitemap.xml index with automatic cache purging',
-            'Sub-sitemaps with <image:image> tags for featured art',
-            'Google News (48-hour window) & video sitemaps',
-            '/llms.txt and /llms-full.txt feeds for AI assistants',
+        "id": "appearance",
+        "tab": "Search appearance",
+        "title": "Set consistent title and description templates",
+        "badge": "Sitewide defaults",
+        "description": "Configure reusable metadata patterns for posts, pages, and archives, with individual page overrides when you need them.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-3.png",
+        "highlights": [
+            "Dynamic title and description variables",
+            "Custom title separator",
+            "Post and page templates",
+            "Archive indexing preferences"
         ],
-        metrics: [
-            { label: 'Sitemap types', value: '6 sub-maps' },
-            { label: 'AI manifest', value: '/llms.txt' },
-            { label: 'Styling', value: 'XSL' },
-        ],
+        "metrics": [
+            {
+                "label": "Templates",
+                "value": "Dynamic"
+            },
+            {
+                "label": "Overrides",
+                "value": "Per page"
+            },
+            {
+                "label": "API key",
+                "value": "Not required"
+            }
+        ]
     },
     {
-        id: 'redirects-manager',
-        tab: '301 & regex redirects',
-        title: 'Redirect engine with automatic slug monitoring',
-        badge: 'Link hygiene',
-        description:
-            '301, 302, 307 and 410 redirects with automatic slug-change detection, regex capture-group routing, CSV bulk import and circular-loop detection.',
-        src: '/images/plugins/buildforuser-seo/redirects-manager.jpg',
-        highlights: [
-            'Slug-change detector so URL edits never drop rankings',
-            'Regex matching with capture groups ($1, $2)',
-            '410 Content Deleted headers to clear thin content fast',
-            'CSV import/export & redirect-chain detection',
+        "id": "sitemaps-config",
+        "tab": "XML sitemaps",
+        "title": "Publish a sitemap index for your content",
+        "badge": "Indexing tools",
+        "description": "Configure dynamic XML sitemaps for your published content, with optional image, news, and video settings. Search engines decide what to crawl and index.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-4.png",
+        "highlights": [
+            "Dynamic /sitemap.xml index",
+            "Post, page, and taxonomy support",
+            "Custom post type configuration",
+            "Optional image, news, and video settings"
         ],
-        metrics: [
-            { label: 'Status codes', value: '301 · 302 · 307 · 410' },
-            { label: 'Patterns', value: 'Regex' },
-            { label: 'Bulk import', value: 'CSV' },
-        ],
+        "metrics": [
+            {
+                "label": "Endpoint",
+                "value": "/sitemap.xml"
+            },
+            {
+                "label": "Updates",
+                "value": "Dynamic"
+            },
+            {
+                "label": "Options",
+                "value": "Configurable"
+            }
+        ]
     },
+    {
+        "id": "byok-ai",
+        "tab": "BYOK AI",
+        "title": "Choose your AI provider and bring your own key",
+        "badge": "Optional AI generation",
+        "description": "Generate suggested titles, descriptions, keywords, and social copy using your chosen provider. No API key is connected in this demo. Provider charges and limits apply.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-5.png",
+        "highlights": [
+            "OpenAI, Gemini, Claude, or OpenRouter",
+            "Metadata and keyword suggestions",
+            "Optional generation on publish",
+            "Review generated copy before use"
+        ],
+        "metrics": [
+            {
+                "label": "Providers",
+                "value": "4 options"
+            },
+            {
+                "label": "API key",
+                "value": "Your own"
+            },
+            {
+                "label": "Billing",
+                "value": "By provider"
+            }
+        ]
+    },
+    {
+        "id": "llms-feeds",
+        "tab": "llms.txt feeds",
+        "title": "Offer clean Markdown feeds for compatible tools",
+        "badge": "Optional content feeds",
+        "description": "Select content for llms.txt and full-content Markdown feeds. These feeds do not guarantee AI crawling, indexing, or citations.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-6.png",
+        "highlights": [
+            "/llms.txt manifest",
+            "/llms-full.txt content feed",
+            "Post type selection and entry limits",
+            "Per-post feed exclusions"
+        ],
+        "metrics": [
+            {
+                "label": "Format",
+                "value": "Markdown"
+            },
+            {
+                "label": "Content",
+                "value": "You select"
+            },
+            {
+                "label": "Citations",
+                "value": "Not guaranteed"
+            }
+        ]
+    },
+    {
+        "id": "bulk-editor",
+        "tab": "Bulk editing",
+        "title": "Edit metadata across posts and pages",
+        "badge": "Bulk metadata editor",
+        "description": "Review titles, descriptions, focus keywords, and noindex settings in one table. Every item shown here is fictional Field Notes demo content.",
+        "src": "/images/plugins/buildforuser-seo/screenshot-7.png",
+        "highlights": [
+            "Titles and meta descriptions",
+            "Focus keywords",
+            "Noindex settings",
+            "Multiple posts and pages in one view"
+        ],
+        "metrics": [
+            {
+                "label": "Editing",
+                "value": "In one table"
+            },
+            {
+                "label": "Content",
+                "value": "Demo only"
+            },
+            {
+                "label": "API key",
+                "value": "Not required"
+            }
+        ]
+    }
 ];
 
 export function SeoScreenshotTour() {

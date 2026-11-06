@@ -1,6 +1,7 @@
 "use client";
 
 import { Hero } from "@/components/homepage/hero";
+import { SeoPluginAnnouncement } from "@/components/homepage/seo-plugin-announcement";
 import { StackMarquee } from "@/components/homepage/stack-marquee";
 import { ShowCasePortfolios } from "@/components/homepage/showcase-portfolios";
 import { ApproachStatement } from "@/components/homepage/approach-statement";
@@ -16,6 +17,7 @@ export default function Home() {
     <>
       {/* 1. Hero: masked line reveal, live UK / US / AU clocks */}
       <Hero />
+      <SeoPluginAnnouncement />
 
       {/* 2. Infinite tech-stack marquee */}
       <StackMarquee />

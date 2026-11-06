@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+import { SEO_WORDPRESS_URL } from '@/lib/seo-plugin';
 import { Bot, Code2, CornerDownRight, FileSpreadsheet, Gauge, Layers, Search, ShieldCheck, Target, Zap } from 'lucide-react';
 import { PageHero } from '@/components/ui/page-hero';
 import { pageMetadata } from '@/lib/seo';
@@ -10,9 +11,9 @@ import { SerpTestBench } from '@/components/plugins/serp-test-bench';
 import { PluginInquiryButton } from '@/components/plugins/plugin-inquiry-button';
 
 const PAGE_URL = 'https://www.rowellblanca.dev/plugins/buildforuser-seo';
-const TITLE = 'BuildForUser SEO: WordPress SEO Plugin';
+const TITLE = 'BuildForUser SEO: Free Plugin on WordPress.org';
 const DESCRIPTION =
-    'WordPress SEO plugin with live SERP previews, a pixel-width title meter, multi-keyword audits, XML sitemaps, 301 redirects and llms.txt. No paywalls.';
+    'Get BuildForUser SEO on WordPress.org: free search previews, metadata tools, content checks, sitemaps, redirects, llms.txt and optional bring-your-own-key AI.';
 
 export const metadata: Metadata = pageMetadata({
     path: '/plugins/buildforuser-seo',
@@ -29,19 +30,21 @@ export const metadata: Metadata = pageMetadata({
 
 const MODULES = [
     { Icon: Search, title: 'Multi-platform SERP & social previews', desc: 'See the page as it will look on Google desktop, Google mobile, Facebook OpenGraph and Twitter / X cards, live as you type.' },
-    { Icon: Gauge, title: 'Canvas pixel-width meter', desc: "Measures the rendered title in pixels against Google's 600px desktop cutoff, instead of guessing from character counts." },
+    { Icon: Gauge, title: 'Canvas pixel-width meter', desc: 'Estimates rendered title width alongside character counts. Search engines may display different titles, snippets and layouts.' },
     { Icon: Target, title: 'Multi-keyword & LSI audit', desc: 'A primary focus keyphrase plus up to five secondary terms, with placement pills for title, slug, meta description, intro and headings.' },
     { Icon: Layers, title: 'Multi-part XML sitemaps', desc: 'A dynamic /sitemap.xml index with sub-sitemaps for posts, pages, categories, custom post types, news and video.' },
     { Icon: Bot, title: 'llms.txt for AI search', desc: 'Dynamic /llms.txt, /llm.txt and /llms-full.txt Markdown feeds for ChatGPT, Claude, Perplexity, Gemini and Cursor.' },
     { Icon: CornerDownRight, title: 'Smart 301 & regex redirects', desc: 'Automatic slug-change monitoring, regex capture groups, 410 Content Deleted headers and CSV bulk import.' },
-    { Icon: ShieldCheck, title: '404 & broken-link monitor', desc: 'A built-in 404 detector and internal link health checker, with one-click redirects for anything broken.' },
+    { Icon: ShieldCheck, title: '404 & broken-link monitor', desc: 'Review 404 requests and internal link health. Scheduled scans and external link checks require administrator opt-in.' },
     { Icon: Zap, title: 'Performance SEO', desc: 'Removes emoji scripts and legacy jQuery Migrate, cleans up <head> and preloads LCP assets for better Core Web Vitals.' },
+    { Icon: Bot, title: 'Optional bring-your-own-key AI', desc: 'Generate metadata and keyword suggestions with OpenAI, Gemini, Claude or OpenRouter. Review generated copy; provider charges apply.' },
+    { Icon: FileSpreadsheet, title: 'Bulk metadata editing', desc: 'Edit titles, descriptions, focus keywords and noindex settings for multiple posts and pages in one table.' },
     { Icon: Code2, title: 'Schema delegation', desc: 'Hands structured data to a dedicated schema plugin, so pages never ship duplicate or conflicting JSON-LD.' },
     { Icon: FileSpreadsheet, title: 'One-click importers', desc: 'Migrates focus keywords, SEO titles, descriptions and canonical URLs from Yoast SEO, Rank Math and All in One SEO.' },
 ];
 
 const INSTALL_STEPS = [
-    'Upload the buildforuser-seo folder to /wp-content/plugins/, or install it from the WordPress Plugins screen.',
+    'In WordPress, open Plugins → Add New and search for BuildForUser SEO, or visit its WordPress.org listing.',
     'Activate it from the Plugins menu.',
     'Open BFU SEO in the admin menu to set up Search Appearance and XML sitemaps.',
     'Edit any post or page to use the BuildForUser SEO & SERP Optimizer metabox.',
@@ -50,7 +53,7 @@ const INSTALL_STEPS = [
 const FAQ = [
     {
         q: 'Are all features included, with no paywall?',
-        a: 'Yes. Every feature is available to every user. There are no license gates, trial limits or upsell tiers in the code.',
+        a: 'The current local plugin features are free. Optional AI generation uses your own API key, with charges and limits set by your provider. Optional BuildForUser Cloud services are separate.',
     },
     { q: 'Where is my XML sitemap?', a: 'It is generated automatically at https://yourdomain.com/sitemap.xml.' },
     {
@@ -89,7 +92,9 @@ const jsonLd = {
             applicationCategory: 'WebApplication',
             applicationSubCategory: 'WordPress plugin',
             operatingSystem: 'WordPress 5.8+, PHP 7.4+',
-            softwareVersion: '1.0.0',
+            softwareVersion: '0.0.1',
+            sameAs: SEO_WORDPRESS_URL,
+            installUrl: SEO_WORDPRESS_URL,
             license: 'https://www.gnu.org/licenses/gpl-2.0.html',
             description: DESCRIPTION,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -104,7 +109,7 @@ const jsonLd = {
             '@type': 'BreadcrumbList',
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.rowellblanca.dev' },
-                { '@type': 'ListItem', position: 2, name: 'Plugins', item: 'https://www.rowellblanca.dev/#plugins' },
+                { '@type': 'ListItem', position: 2, name: 'Plugins', item: 'https://www.rowellblanca.dev/plugins' },
                 { '@type': 'ListItem', position: 3, name: 'BuildForUser SEO', item: PAGE_URL },
             ],
         },
@@ -123,13 +128,14 @@ export default function BuildForUserSeoPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <PageHero
-                label="WordPress plugin · BuildForUser SEO v1.0.0"
-                titleLines={['First-page rankings.', 'Zero guesswork.']}
+                label="Free WordPress plugin · Now on WordPress.org"
+                titleLines={['Your WordPress SEO.', 'Free to install.']}
                 accentLine={1}
-                lead="An all-in-one WordPress SEO engine: live SERP previews, a Canvas pixel-width meter, multi-keyword audits, sitemaps, redirects and llms.txt for AI search. No bloat, no paywalls."
+                lead="Metadata, search previews, content checks, sitemaps, redirects and llms.txt in one free WordPress plugin. Install it from WordPress.org; add AI with your own provider key."
             >
                 <div className="flex flex-wrap items-center justify-between gap-6">
                     <div className="flex flex-wrap gap-3">
+                        <a href={SEO_WORDPRESS_URL} target="_blank" rel="noopener noreferrer" className="motion-btn inline-flex min-h-[56px] items-center gap-3 rounded-full bg-amber-500 px-7 font-bold text-brand-ink hover:bg-amber-400">Get it on WordPress.org <span aria-hidden="true">↗</span></a>
                         <a
                             href="#tour"
                             className="motion-btn inline-flex items-center gap-3 min-h-[56px] px-7 rounded-full bg-amber-500 hover:bg-amber-400 text-brand-ink font-bold"
@@ -163,7 +169,7 @@ export default function BuildForUserSeoPage() {
                             </h2>
                         </div>
                         <p className="m-0 max-w-[420px] text-slate-300 text-[17px] leading-relaxed">
-                            Four screens from the WordPress admin. Pick one to see what it does; click the screenshot to enlarge it.
+                            Seven current plugin screens, rendered with fictional demo content only. Pick one to explore it; click the screenshot to enlarge it.
                         </p>
                     </div>
                     <SeoScreenshotTour />
@@ -197,11 +203,11 @@ export default function BuildForUserSeoPage() {
                         <div className="flex flex-col gap-4">
                             <SectionLabel>(03) — Modules</SectionLabel>
                             <h2 id="modules-title" data-inview className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-brand-navy text-[clamp(36px,4.6vw,72px)]">
-                                <SplitText lines={['10 modules.', 'No paywalls.']} />
+                                <SplitText lines={['12 modules.', 'Free local tools.']} />
                             </h2>
                         </div>
                         <p className="m-0 max-w-[420px] text-brand-slate text-[17px] leading-relaxed">
-                            Every module is on out of the box. No license keys, usage caps or upgrade nags.
+                            The local plugin is free. AI generation needs your own API key; provider charges and limits apply. Cloud services are separate.
                         </p>
                     </div>
                     <ol className="m-0 p-0 list-none grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-brand-border">
@@ -227,12 +233,12 @@ export default function BuildForUserSeoPage() {
                     <div className="flex flex-col gap-5">
                         <SectionLabel dark>(04) — Generative engine optimisation</SectionLabel>
                         <h2 className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-[clamp(32px,3.8vw,60px)]">
-                            Show up in AI answers<span className="text-amber-500">,</span> not just Google.
+                            Clean content feeds<span className="text-amber-500">.</span> Ready for compatible tools.
                         </h2>
                         <p className="m-0 text-slate-300 text-[17px] leading-relaxed">
                             Classic SEO targets search crawlers. BuildForUser SEO also serves <code className="font-mono text-amber-300">/llms.txt</code>,{' '}
                             <code className="font-mono text-amber-300">/llm.txt</code> and <code className="font-mono text-amber-300">/llms-full.txt</code> — clean
-                            Markdown manifests that ChatGPT, Claude, Perplexity, Gemini and Cursor can read — cached and purged automatically when content changes.
+                            Markdown manifests for tools that choose to read them. These feeds do not guarantee crawling, indexing, rankings or AI citations.
                         </p>
                     </div>
                     <div className="rounded-2xl bg-black/50 border border-white/10 overflow-hidden">
@@ -264,8 +270,9 @@ export default function BuildForUserSeoPage() {
                             ))}
                         </ol>
                         <div className="flex flex-wrap items-center gap-4">
+                            <a href={SEO_WORDPRESS_URL} target="_blank" rel="noopener noreferrer" className="motion-btn inline-flex min-h-[56px] items-center gap-3 rounded-full bg-amber-500 px-7 font-bold text-brand-ink hover:bg-amber-400">Install from WordPress.org <span aria-hidden="true">↗</span></a>
                             <PluginInquiryButton>Ask about this plugin</PluginInquiryButton>
-                            <Link href="/#plugins" className="motion-underline font-semibold text-brand-navy">
+                            <Link href="/plugins" className="motion-underline font-semibold text-brand-navy">
                                 All plugins
                             </Link>
                         </div>
