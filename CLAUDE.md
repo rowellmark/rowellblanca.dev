@@ -66,7 +66,7 @@ Firebase has been removed entirely (package and `utils/firebaseconfig.tsx`) — 
 
 ### Page structure
 - Follows buildforuser.com's structure in this site's own style. Homepage (`components/homepage/home-page.tsx`, a server component): hero → services → plugins → how I work → about → selected work → testimonials → engagement models → blog, closed by the footer CTA. Build new sections with `components/ui/section-head.tsx` (`SectionHead`); don't number section labels, since sections are shared between pages.
-- `lib/site-nav.ts` is the single source for the header menus, footer columns and homepage services grid.
+- `lib/site-nav.ts` is the single source for the header menus (`components/header/desktop-nav.tsx`, full-width panels), footer columns and homepage services grid. Plugin menu links use `/plugins#<id>`, where the id is `pluginAnchor(name)`.
 - `/pricing` is the home of `EngagementModels` + `ProjectEstimator` (`/pricing#project-estimator`). Don't append them, or the arcade games, to other pages; only the homepage (engagement cards) and the `hire-uk-*` landing pages repeat them.
 - Portrait: `assets/images/rowell-portrait.jpg` (About, homepage) and `public/images/hero/rowell-portrait-avatar.webp` (hero badge).
 

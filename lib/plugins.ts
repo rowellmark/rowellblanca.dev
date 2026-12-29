@@ -99,6 +99,11 @@ export const PLUGIN_NAMES = [
   ...Object.values(PLUGIN_META).map((m) => m.name as string),
 ];
 
+/** Card id on /plugins, so menus can link straight to a plugin. */
+export function pluginAnchor(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 export function isPluginProject(p: Pick<PortfolioProject, 'url' | 'permalink' | 'technologies'>) {
   return (
     Boolean(p.url?.startsWith('wp-content')) ||

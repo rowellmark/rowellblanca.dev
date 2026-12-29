@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { AnimatedLogo } from "@/components/ui/animated-logo";
 import { IconPhone } from "@tabler/icons-react";
 import { ContactModal } from "@/components/ui/contact-modal";
-import { NavMenu } from "@/components/header/nav-menu";
+import { DesktopNav } from "@/components/header/desktop-nav";
 import { HEADER_NAV } from "@/lib/site-nav";
 
 export default function Header() {
@@ -121,23 +121,7 @@ export default function Header() {
 
                     {/* Desktop Nav */}
                     <nav aria-label="Main" className="hidden lg:flex items-center gap-4 xl:gap-6">
-                        <ul className="flex items-center gap-4 xl:gap-6">
-                            {HEADER_NAV.map((nav) => (
-                                <li key={nav.label}>
-                                    {'items' in nav ? (
-                                        <NavMenu label={nav.label} items={nav.items} />
-                                    ) : (
-                                        <Link
-                                            href={nav.href}
-                                            aria-current={pathname === nav.href ? 'page' : undefined}
-                                            className="motion-underline whitespace-nowrap text-[15px] font-medium text-slate-300 hover:text-white aria-[current=page]:text-white transition-colors"
-                                        >
-                                            {nav.label}
-                                        </Link>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
+                        <DesktopNav />
 
                         {/* ⌘K Trigger Pill */}
                         <button
@@ -191,8 +175,9 @@ export default function Header() {
                                                                 href={item.href}
                                                                 onClick={handleMobileMenuClick}
                                                                 aria-current={pathname === item.href ? 'page' : undefined}
-                                                                className="flex items-center min-h-[44px] text-lg font-bold tracking-[-0.02em] text-white active:text-amber-400 aria-[current=page]:text-amber-500"
+                                                                className="flex items-center gap-3 min-h-[44px] text-lg font-bold tracking-[-0.02em] text-white active:text-amber-400 aria-[current=page]:text-amber-500"
                                                             >
+                                                                <item.icon size={20} aria-hidden="true" className="shrink-0 text-amber-500" />
                                                                 {item.label}
                                                             </Link>
                                                         </li>

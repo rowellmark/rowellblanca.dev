@@ -1,10 +1,6 @@
 import Link from "next/link";
-import { IconCode, IconBrandWordpress, IconPlug, IconSparkles } from "@tabler/icons-react";
 import { SectionHead } from "@/components/ui/section-head";
 import { SERVICES } from "@/lib/site-nav";
-
-// Same order as SERVICES in lib/site-nav.ts.
-const ICONS = [IconCode, IconBrandWordpress, IconPlug, IconSparkles];
 
 export function ServicesGrid() {
     return (
@@ -16,9 +12,7 @@ export function ServicesGrid() {
                     lead="One senior engineer from the first plan to launch and beyond. Pick a service to see the work behind it."
                 />
                 <ul className="m-0 p-0 list-none grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
-                    {SERVICES.map(({ href, label, description }, i) => {
-                        const Icon = ICONS[i];
-                        return (
+                    {SERVICES.map(({ href, label, description, icon: Icon }) => (
                             <li key={href} className="motion-reveal">
                                 <Link
                                     href={href}
@@ -34,8 +28,7 @@ export function ServicesGrid() {
                                     </span>
                                 </Link>
                             </li>
-                        );
-                    })}
+                    ))}
                 </ul>
             </div>
         </section>
