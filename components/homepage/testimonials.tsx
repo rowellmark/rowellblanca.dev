@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { Star, ChevronLeft, ChevronRight, ExternalLink, Sparkles } from 'lucide-react';
+import React, { useEffect, useId, useState } from 'react';
+import { ExternalLink, Star } from 'lucide-react';
 import Image from 'next/image';
 
 export interface TestimonialItem {
@@ -28,6 +28,87 @@ export interface TestimonialsSectionProps {
   className?: string;
 }
 
+// Longer reviews get a wide card, cut to a few lines until opened.
+const LONG_QUOTE = 420;
+
+const getPhotoUrl = (avatarUrl?: string) => {
+  if (!avatarUrl) return undefined;
+  if (avatarUrl.includes('photo:')) return avatarUrl.split('photo:')[1].split(',')[0];
+  if (avatarUrl.startsWith('http') || avatarUrl.startsWith('/')) return avatarUrl;
+  return undefined;
+};
+
+function TestimonialCard({ item, dark, long = false }: { item: TestimonialItem; dark: boolean; long?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const quoteId = useId();
+  const name = item.name || item.author;
+  const photo = getPhotoUrl(item.avatarUrl);
+  const rating = item.rating || 5;
+  const muted = dark ? 'text-slate-400' : 'text-brand-slate';
+  const accent = dark ? 'text-amber-400' : 'text-amber-700';
+
+  return (
+    <figure
+      className={`m-0 h-full rounded-[28px] border flex flex-col gap-5 p-6 sm:p-7 ${long ? 'lg:p-9' : ''} ${
+        dark ? 'bg-brand-ink-2 border-white/[0.08] text-white' : 'bg-white border-brand-border text-brand-navy'
+      }`}
+    >
+      <div role="img" className="flex items-center gap-1" aria-label={`Rated ${rating} out of 5`}>
+        {Array.from({ length: rating }).map((_, i) => (
+          <Star key={i} className="h-4 w-4 fill-amber-500 text-amber-500" aria-hidden="true" />
+        ))}
+      </div>
+
+      <div className="flex flex-col items-start gap-2">
+        <blockquote
+          id={quoteId}
+          className={`m-0 whitespace-pre-line leading-relaxed ${long ? 'text-[17px]' : 'text-base'} ${long && !open ? 'line-clamp-6' : ''}`}
+        >
+          {/* Run paragraphs together while cut short, so the preview isn't spent on blank lines. */}
+          {long && !open ? item.quote.trim().replace(/\s+/g, ' ') : item.quote.trim()}
+        </blockquote>
+        {long && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={quoteId}
+            onClick={() => setOpen(!open)}
+            className={`motion-underline inline-flex items-center min-h-[44px] font-semibold cursor-pointer ${accent}`}
+          >
+            {open ? 'Show less' : 'Read full review'}
+            <span className="sr-only"> from {name}</span>
+          </button>
+        )}
+      </div>
+
+      <figcaption className={`mt-auto pt-5 border-t flex items-center gap-3.5 ${dark ? 'border-white/10' : 'border-brand-border'}`}>
+        <span className="relative h-12 w-12 rounded-full overflow-hidden shrink-0 grid place-items-center bg-amber-500 text-brand-ink font-extrabold">
+          {photo ? (
+            <Image src={photo} alt="" fill className="object-cover" sizes="48px" unoptimized />
+          ) : (
+            <span aria-hidden="true">{name?.charAt(0) || 'C'}</span>
+          )}
+        </span>
+        <span className="min-w-0 flex flex-col">
+          <strong className="font-extrabold">{name}</strong>
+          <span className={`text-sm leading-snug ${muted}`}>
+            {item.role}
+            {item.role && item.company ? ', ' : ''}
+            {item.companyUrl ? (
+              <a href={item.companyUrl} target="_blank" rel="noreferrer" className={`motion-underline font-semibold ${accent}`}>
+                {item.company} <ExternalLink className="inline h-3 w-3" aria-hidden="true" />
+              </a>
+            ) : (
+              item.company
+            )}
+          </span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Client reviews: detailed ones side by side, short ones in a grid below (a swipeable row on phones). */
 export function TestimonialsSection({
   testimonials: initialTestimonials,
   badge = 'Client Feedback & Proof',
@@ -39,8 +120,6 @@ export function TestimonialsSection({
 }: TestimonialsSectionProps) {
   const [testimonials, setTestimonials] = useState<TestimonialItem[]>(initialTestimonials || []);
   const [loading, setLoading] = useState(!initialTestimonials || initialTestimonials.length === 0);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     if (initialTestimonials && initialTestimonials.length > 0) {
@@ -67,52 +146,11 @@ export function TestimonialsSection({
     loadTestimonials();
   }, [initialTestimonials]);
 
-  // Auto-play slider every 5.5 seconds
-  useEffect(() => {
-    if (testimonials.length <= 1 || isPaused) return;
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-    }, 5500);
-
-    return () => clearInterval(interval);
-  }, [testimonials.length, isPaused]);
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const handleDotClick = (idx: number) => {
-    setCurrentIndex(idx);
-  };
-
-  const getPhotoUrl = (avatarUrl?: string) => {
-    if (!avatarUrl) return undefined;
-    if (avatarUrl.includes('photo:')) {
-      return avatarUrl.split('photo:')[1].split(',')[0];
-    }
-    if (avatarUrl.startsWith('http') || avatarUrl.startsWith('/')) {
-      return avatarUrl;
-    }
-    return undefined;
-  };
-
   if (!loading && testimonials.length === 0) return null;
 
-  const current = testimonials[currentIndex];
-  const authorName = current?.name || current?.author;
-  const photo = getPhotoUrl(current?.avatarUrl);
-  const pad = (n: number) => String(n).padStart(2, '0');
-
-  const panel = dark ? 'bg-brand-ink-2 text-white border border-white/[0.08]' : 'bg-brand-cream text-brand-navy';
+  const long = testimonials.filter((t) => t.quote.length > LONG_QUOTE);
+  const short = testimonials.filter((t) => t.quote.length <= LONG_QUOTE);
   const muted = dark ? 'text-slate-400' : 'text-brand-slate';
-  const navBtn = `motion-btn h-[52px] w-[52px] rounded-full border flex items-center justify-center cursor-pointer ${
-    dark ? 'border-white/15 hover:border-white/50 text-white' : 'border-brand-navy/20 hover:border-brand-navy text-brand-navy'
-  }`;
 
   return (
     <section className={`px-4 sm:px-6 lg:px-10 py-24 lg:py-40 ${dark ? 'bg-brand-ink text-white' : 'text-brand-navy'} ${className}`}>
@@ -128,104 +166,35 @@ export function TestimonialsSection({
         )}
 
         {loading ? (
-          <div className={`rounded-[28px] min-h-[420px] flex items-center justify-center ${panel}`}>
+          <div className={`rounded-[28px] min-h-[420px] flex items-center justify-center ${dark ? 'bg-brand-ink-2' : 'bg-brand-cream'}`}>
             <div className="h-3 w-3 rounded-full bg-amber-500 animate-ping" />
           </div>
         ) : (
-          <figure
-            className={`motion-reveal m-0 rounded-[28px] p-7 sm:p-12 lg:p-16 flex flex-col gap-10 lg:gap-14 ${panel}`}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-          >
-            {/* Rating, counter & controls */}
-            <div className="flex flex-wrap items-center justify-between gap-6">
-              <div className="flex items-center gap-5">
-                <div role="img" className="flex items-center gap-1" aria-label={`Rated ${current?.rating || 5} out of 5`}>
-                  {Array.from({ length: current?.rating || 5 }).map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-amber-500 text-amber-500" aria-hidden="true" />
-                  ))}
-                </div>
-                {current?.featured && (
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-amber-500 text-brand-ink">
-                    <Sparkles className="w-3 h-3" aria-hidden="true" /> Featured
-                  </span>
-                )}
-              </div>
-              {testimonials.length > 1 && (
-                <div className="flex items-center gap-4">
-                  <span className={`font-mono text-sm tabular-nums ${muted}`} aria-live="polite">
-                    <span className={dark ? 'text-white' : 'text-brand-navy'}>{pad(currentIndex + 1)}</span> / {pad(testimonials.length)}
-                  </span>
-                  <button type="button" onClick={handlePrev} className={navBtn} aria-label="Previous testimonial">
-                    <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={handleNext} className={navBtn} aria-label="Next testimonial">
-                    <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Quote — keyed so each change replays the rise-in */}
-            <div key={currentIndex} className="flex flex-col gap-10 lg:gap-14 min-h-[260px]">
-              <blockquote className="motion-fade m-0 font-semibold tracking-[-0.03em] leading-[1.18] text-[clamp(24px,3.1vw,48px)]">
-                &ldquo;{current?.quote}&rdquo;
-              </blockquote>
-
-              <figcaption className="motion-fade motion-d2 mt-auto flex items-center gap-4">
-                <span className="relative h-14 w-14 rounded-full overflow-hidden shrink-0 flex items-center justify-center bg-amber-500 text-brand-ink font-extrabold text-lg">
-                  {photo ? (
-                    <Image src={photo} alt={authorName || 'Client'} fill className="object-cover" sizes="56px" unoptimized />
-                  ) : (
-                    <span aria-hidden="true">{authorName?.charAt(0) || 'C'}</span>
-                  )}
-                </span>
-                <span className="flex flex-col gap-0.5">
-                  <strong className="text-base font-extrabold">{authorName}</strong>
-                  <span className={`text-sm ${muted}`}>
-                    {current?.role}
-                    {current?.role && current?.company ? ' · ' : ''}
-                    {current?.companyUrl ? (
-                      <a
-                        href={current.companyUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={`motion-underline font-semibold inline-flex items-center gap-1 ${dark ? 'text-amber-400' : 'text-amber-700'}`}
-                      >
-                        {current?.company}
-                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className={`font-semibold ${dark ? 'text-amber-400' : 'text-amber-700'}`}>{current?.company}</span>
-                    )}
-                  </span>
-                </span>
-              </figcaption>
-            </div>
-
-            {/* Segmented autoplay progress (doubles as pagination) */}
-            {testimonials.length > 1 && (
-              <div className={`flex gap-2 ${isPaused ? 'motion-progress-paused' : ''}`}>
-                {testimonials.map((t, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleDotClick(idx)}
-                    aria-label={`Go to testimonial ${idx + 1}`}
-                    aria-current={idx === currentIndex}
-                    className="group flex-1 py-3 cursor-pointer"
-                  >
-                    <span className={`block h-[3px] rounded-full overflow-hidden ${dark ? 'bg-white/15' : 'bg-brand-navy/15'}`}>
-                      {idx < currentIndex && <span className={`block h-full ${dark ? 'bg-white/50' : 'bg-brand-navy/40'}`} />}
-                      {idx === currentIndex && (
-                        <span key={`${currentIndex}-${isPaused}`} className="motion-progress-fill block h-full bg-amber-500" />
-                      )}
-                    </span>
-                  </button>
+          <div className="flex flex-col gap-5">
+            {long.length > 0 && (
+              <ul className={`m-0 p-0 list-none grid items-start gap-5 ${long.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+                {long.map((t, i) => (
+                  <li key={t.id ?? i} className="motion-reveal">
+                    <TestimonialCard item={t} dark={dark} long />
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
-          </figure>
+            {short.length > 0 && (
+              <ul
+                aria-label="More reviews"
+                className={`m-0 list-none flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 -mx-4 px-4 pb-3 sm:mx-0 sm:p-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible ${
+                  short.length === 2 || short.length === 4 ? '' : 'lg:grid-cols-3'
+                }`}
+              >
+                {short.map((t, i) => (
+                  <li key={t.id ?? i} className="snap-start shrink-0 w-[84%] sm:w-auto">
+                    <TestimonialCard item={t} dark={dark} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
       </div>
     </section>
