@@ -1,6 +1,9 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface PageHeroProps {
+    /** Trail after "Home"; the last entry is the current page and has no href. */
+    crumbs?: { href?: string; label: string }[];
     /** Small mono label above the headline. */
     label: string;
     /** Headline lines; each renders on its own line and rises in on load. */
@@ -14,10 +17,26 @@ interface PageHeroProps {
 
 // Shared dark editorial hero for inner pages (My Work, Case Studies, Blog,
 // Arcade), matching the homepage's type scale and motion.
-export function PageHero({ label, titleLines, accentLine, lead, children }: PageHeroProps) {
+export function PageHero({ crumbs, label, titleLines, accentLine, lead, children }: PageHeroProps) {
     return (
         <section className="bg-brand-ink text-white px-4 sm:px-6 lg:px-10">
             <div className="mx-auto max-w-[1360px] pt-36 lg:pt-44 pb-14 lg:pb-20 flex flex-col gap-12">
+                {crumbs && (
+                    <nav aria-label="Breadcrumb" className="motion-fade motion-d1 -mb-4 font-mono text-xs text-slate-400">
+                        <ol className="m-0 p-0 list-none flex flex-wrap items-center gap-2">
+                            {[{ href: '/', label: 'Home' }, ...crumbs].map((c, i) => (
+                                <li key={c.label} className="flex items-center gap-2">
+                                    {i > 0 && <span aria-hidden="true">/</span>}
+                                    {c.href ? (
+                                        <Link href={c.href} className="motion-underline hover:text-white">{c.label}</Link>
+                                    ) : (
+                                        <span aria-current="page" className="text-slate-200">{c.label}</span>
+                                    )}
+                                </li>
+                            ))}
+                        </ol>
+                    </nav>
+                )}
                 <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
                     <div className="flex flex-col gap-6 max-w-[1100px]">
                         <span className="motion-fade motion-d1 inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] uppercase tracking-[0.08em] text-slate-400">

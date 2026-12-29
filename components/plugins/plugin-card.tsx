@@ -1,14 +1,16 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import type { PluginEntry } from '@/lib/plugins';
+import { pluginAnchor, type PluginEntry } from '@/lib/plugins';
 import { PluginPreviewFor } from '@/components/plugins/plugin-previews';
 
 /** Dark plugin card in the homepage style: label, name, tagline, a UI preview, key features, link. */
 export function PluginCard({ plugin, compact = false }: { plugin: PluginEntry; compact?: boolean }) {
   return (
     <article
+      id={pluginAnchor(plugin.name)}
       data-cursor="view"
-      className="relative motion-reveal motion-card h-full rounded-[28px] bg-brand-ink text-white border border-white/[0.08] p-6 sm:p-9 flex flex-col gap-7"
+      className="relative scroll-mt-24 motion-reveal motion-card h-full rounded-[28px] bg-brand-ink text-white border border-white/[0.08] p-6 sm:p-9 flex flex-col gap-7"
     >
       {/* Whole-card click target, kept separate from the button */}
       <Link href={plugin.href} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-[1] rounded-[inherit]" />
@@ -20,7 +22,12 @@ export function PluginCard({ plugin, compact = false }: { plugin: PluginEntry; c
         <h3 className="m-0 text-[clamp(26px,2.6vw,38px)] font-extrabold tracking-[-0.04em] leading-none">{plugin.name}</h3>
         <p className="m-0 text-slate-300 text-[16px] leading-relaxed">{plugin.tagline}</p>
       </div>
-      {!compact && <PluginPreviewFor kind={plugin.preview} />}
+      {!compact && plugin.preview && <PluginPreviewFor kind={plugin.preview} />}
+      {!compact && plugin.image && (
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white">
+          <Image src={plugin.image} alt={`${plugin.name} screen in the WordPress admin`} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-top" />
+        </div>
+      )}
       {plugin.features.length > 0 && (
         <ul className="m-0 p-0 list-none flex flex-col border-t border-white/10">
           {plugin.features.slice(0, compact ? 3 : 4).map((f) => (

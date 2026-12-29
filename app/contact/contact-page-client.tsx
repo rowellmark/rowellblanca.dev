@@ -25,9 +25,6 @@ import {
   IconBrandFacebook,
   IconBrandInstagram,
 } from "@tabler/icons-react";
-import { ProjectEstimator } from "@/components/homepage/project-estimator";
-import { EngagementModels } from "@/components/homepage/engagement-models";
-import { SpeedRacerGame } from "@/components/interactive/speed-racer-game";
 
 export function ContactPageClient() {
   const router = useRouter();
@@ -508,17 +505,6 @@ export function ContactPageClient() {
 
         </div>
       </section>
-
-      {/* Interactive Scope & Architecture Estimator */}
-      <div id="project-estimator" className="border-t border-slate-200">
-        <ProjectEstimator />
-      </div>
-
-      {/* Transparent Engagement Models */}
-      <EngagementModels />
-
-      {/* Interactive Speed Racer Game */}
-      <SpeedRacerGame />
     </div>
   );
 }

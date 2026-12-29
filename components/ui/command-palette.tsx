@@ -151,7 +151,7 @@ export function CommandPalette({ defaultOpen = false }: { defaultOpen?: boolean 
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         } else {
-          router.push('/#project-estimator');
+          router.push('/pricing#project-estimator');
         }
       },
     },
@@ -196,7 +196,7 @@ export function CommandPalette({ defaultOpen = false }: { defaultOpen?: boolean 
       id: 'all-plugins',
       category: 'Case Studies',
       title: 'WordPress Plugins I Build & Maintain',
-      subtitle: 'BuildForUser SEO, Leads, Chatbot, Schema LD & Login Customizer',
+      subtitle: 'SEO, page builder, leads CRM, forms, live chat, cloud media and sync',
       icon: ArrowRight,
       action: () => {
         setIsOpen(false);

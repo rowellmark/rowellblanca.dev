@@ -1,14 +1,12 @@
 import { Metadata } from "next";
-import rowellbanner from "@/assets/images/rowellbanner.png";
+import rowellPortrait from "@/assets/images/rowell-portrait.jpg";
 import Image from "next/image";
 import { CVDownloadButton } from "@/components/ui/cv-download-button";
 import { IconBrandGithub, IconBrandLinkedin, IconBrandFacebook, IconBrandInstagram, IconCode, IconCpu, IconRocket, IconShieldCheck } from "@tabler/icons-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { TechGalaxy } from "@/components/homepage/tech-galaxy";
+import { ApproachStatement } from "@/components/homepage/approach-statement";
 import { CareerTimeline } from "@/components/about/career-timeline";
-import { ProjectEstimator } from "@/components/homepage/project-estimator";
-import { EngagementModels } from "@/components/homepage/engagement-models";
-import { SpeedRacerGame } from "@/components/interactive/speed-racer-game";
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -122,10 +120,10 @@ export default function AboutPage() {
                 <div className="mx-auto max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
                     <div className="motion-reveal lg:col-span-5 relative aspect-[4/5] rounded-[28px] overflow-hidden bg-brand-cream">
                         <Image
-                            src={rowellbanner}
+                            src={rowellPortrait}
                             alt="Rowell Mark Blanca — Senior Software Engineer"
                             fill
-                            className="object-cover object-top"
+                            className="object-cover object-bottom"
                             sizes="(max-width: 1024px) 100vw, 520px"
                             priority
                         />
@@ -139,7 +137,7 @@ export default function AboutPage() {
                     </div>
                     <div className="lg:col-span-7 flex flex-col gap-10">
                         <div className="motion-reveal flex flex-col gap-5">
-                            <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">(01) — At a glance</p>
+                            <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">At a glance</p>
                             <h2 className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-brand-navy text-[clamp(36px,4.6vw,72px)]">
                                 Senior engineering, without the agency layer.
                             </h2>
@@ -156,11 +154,13 @@ export default function AboutPage() {
                 </div>
             </section>
 
+            <ApproachStatement />
+
             {/* Core capabilities */}
-            <section className="px-4 sm:px-6 lg:px-10 pt-24 lg:pt-36">
+            <section className="px-4 sm:px-6 lg:px-10">
                 <div className="mx-auto max-w-[1360px] flex flex-col gap-12">
                     <div className="motion-reveal flex flex-col gap-5">
-                        <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">(02) — Core capabilities</p>
+                        <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">Core capabilities</p>
                         <h2 className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-brand-navy text-[clamp(36px,5vw,80px)]">What I build.</h2>
                     </div>
                     <ol className="m-0 p-0 list-none grid grid-cols-1 md:grid-cols-2 border-t border-brand-border">
@@ -185,7 +185,7 @@ export default function AboutPage() {
                 <div className="mx-auto max-w-[1360px] flex flex-col gap-12">
                     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
                         <div className="motion-reveal flex flex-col gap-5">
-                            <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">(03) — Technology matrix</p>
+                            <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">Technology matrix</p>
                             <h2 className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-brand-navy text-[clamp(36px,5vw,80px)]">Skills & ecosystem.</h2>
                             <p className="m-0 max-w-[480px] text-brand-slate text-[17px] leading-relaxed">
                                 The tools I reach for every day — from React and Next.js on the front end to PostgreSQL, Prisma and
@@ -217,21 +217,6 @@ export default function AboutPage() {
 
             {/* Career timeline */}
             <CareerTimeline />
-
-            {/* Interactive Scope & Architecture Estimator */}
-            <div id="project-estimator" className="border-t border-brand-border pt-24 lg:pt-32">
-                <ProjectEstimator />
-            </div>
-
-            {/* How We Can Work Together (Engagement Models) */}
-            <EngagementModels />
-
-            {/* Interactive Speed Racer Game */}
-            <div className="px-4 sm:px-6 lg:px-10 pb-24">
-                <div className="mx-auto max-w-[1360px]">
-                    <SpeedRacerGame />
-                </div>
-            </div>
         </div>
     );
 }

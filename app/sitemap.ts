@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 import { INITIAL_BLOG_POSTS } from '@/lib/initial-blog-data';
 import { FALLBACK_PROJECTS } from '@/lib/fallback-projects';
-import { STACKS } from '@/lib/stacks';
+import { SITE_PAGES } from '@/lib/site-pages';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -10,35 +10,15 @@ export const revalidate = 0;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.rowellblanca.dev';
 
-  // 1. Core public pages
-  const staticRoutes = [
-    '',
-    '/about',
-    '/mywork',
-    '/case-studies',
-    '/plugins/buildforuser-seo',
-    '/arcade',
-    '/privacy',
-    '/blog',
-    '/contact',
-    '/hire-uk-react-developer',
-    '/hire-uk-wordpress-developer',
-    '/work',
-    '/results',
-    '/plugins',
-    ...STACKS.filter((s) => !s.href).map((s) => `/work/${s.slug}`),
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1.0 : route === '/privacy' ? 0.3 : route === '/arcade' ? 0.5 : 0.9,
+  // 1. Fixed pages. No lastModified: stamping "now" on every request teaches crawlers to ignore the date.
+  const staticRoutes: MetadataRoute.Sitemap = SITE_PAGES.flatMap((g) => g.pages).map((page) => ({
+    url: `${baseUrl}${page.path}`,
+    priority: page.priority,
+    ...(page.image ? { images: [`${baseUrl}${page.image}`] } : {}),
   }));
 
   // 2. Automatically query all active projects created via Admin Dashboard
-  let projectEntries = FALLBACK_PROJECTS.map((p) => ({
-    permalink: p.permalink,
-    updatedAt: new Date(),
-  }));
+  let projectEntries: { permalink: string; updatedAt?: Date }[] = FALLBACK_PROJECTS.map((p) => ({ permalink: p.permalink }));
 
   try {
     const dbProjects = await prisma.project.findMany({
@@ -49,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (dbProjects.length > 0) {
       projectEntries = dbProjects.map((p) => ({
         permalink: p.permalink,
-        updatedAt: p.createdAt || new Date(),
+        updatedAt: p.createdAt || undefined,
       }));
     }
   } catch (error) {
@@ -59,16 +39,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projectRoutes = projectEntries.map((item) => ({
     url: `${baseUrl}/mywork/${item.permalink}`,
     lastModified: item.updatedAt,
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
+    priority: 0.7,
   }));
 
   // 3. Query all published blog posts (with initial blog posts fallback)
   let blogRoutes: MetadataRoute.Sitemap = INITIAL_BLOG_POSTS.filter((p) => p.published).map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt || Date.now()),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
+    lastModified: post.publishedAt ? new Date(post.publishedAt) : undefined,
+    priority: 0.7,
   }));
 
   try {
@@ -80,9 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (dbPosts.length > 0) {
       blogRoutes = dbPosts.map((post: any) => ({
         url: `${baseUrl}/blog/${post.slug}`,
-        lastModified: post.updatedAt || post.publishedAt || new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.8,
+        lastModified: post.updatedAt || post.publishedAt || undefined,
+        priority: 0.7,
       }));
     }
   } catch (error) {
@@ -98,7 +75,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((p) => ({
         url: `${baseUrl}/landing/${p.slug}`,
         lastModified: p.updatedAt,
-        changeFrequency: 'monthly' as const,
         priority: 0.7,
       }));
   } catch (error) {

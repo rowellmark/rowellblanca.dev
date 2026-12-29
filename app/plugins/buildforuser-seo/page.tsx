@@ -8,6 +8,8 @@ import { pageMetadata } from '@/lib/seo';
 import { SplitText } from '@/components/ui/split-text';
 import { SeoScreenshotTour } from '@/components/plugins/seo-screenshot-tour';
 import { SerpTestBench } from '@/components/plugins/serp-test-bench';
+import { HowItWorks } from '@/components/plugins/how-it-works';
+import { SEO_HOW_IT_WORKS } from '@/lib/plugin-products';
 import { PluginInquiryButton } from '@/components/plugins/plugin-inquiry-button';
 
 const PAGE_URL = 'https://www.rowellblanca.dev/plugins/buildforuser-seo';
@@ -39,14 +41,14 @@ const MODULES = [
     { Icon: Zap, title: 'Performance SEO', desc: 'Removes emoji scripts and legacy jQuery Migrate, cleans up <head> and preloads LCP assets for better Core Web Vitals.' },
     { Icon: Bot, title: 'Optional bring-your-own-key AI', desc: 'Generate metadata and keyword suggestions with OpenAI, Gemini, Claude or OpenRouter. Review generated copy; provider charges apply.' },
     { Icon: FileSpreadsheet, title: 'Bulk metadata editing', desc: 'Edit titles, descriptions, focus keywords and noindex settings for multiple posts and pages in one table.' },
-    { Icon: Code2, title: 'Schema delegation', desc: 'Hands structured data to a dedicated schema plugin, so pages never ship duplicate or conflicting JSON-LD.' },
+    { Icon: Code2, title: 'Structured data built in', desc: 'JSON-LD for Organization or LocalBusiness, Article, FAQ, Product and breadcrumbs, with a site-wide builder and an editor panel.' },
     { Icon: FileSpreadsheet, title: 'One-click importers', desc: 'Migrates focus keywords, SEO titles, descriptions and canonical URLs from Yoast SEO, Rank Math and All in One SEO.' },
 ];
 
 const INSTALL_STEPS = [
     'In WordPress, open Plugins → Add New and search for BuildForUser SEO, or visit its WordPress.org listing.',
     'Activate it from the Plugins menu.',
-    'Open BFU SEO in the admin menu to set up Search Appearance and XML sitemaps.',
+    'Open SEO in the admin menu to set up Search Appearance and XML sitemaps.',
     'Edit any post or page to use the BuildForUser SEO & SERP Optimizer metabox.',
 ];
 
@@ -57,8 +59,8 @@ const FAQ = [
     },
     { q: 'Where is my XML sitemap?', a: 'It is generated automatically at https://yourdomain.com/sitemap.xml.' },
     {
-        q: 'Does it conflict with schema plugins?',
-        a: 'No. It is designed to hand structured data to a dedicated schema plugin (such as BuildForUser Schema LD Generator) so there is no duplicate JSON-LD.',
+        q: 'Do I still need the BuildForUser Schema plugin?',
+        a: 'No. Structured data is now built into BuildForUser SEO and keeps the same settings. If the old Schema plugin is still active, it keeps running until you deactivate it.',
     },
     {
         q: 'How does the pixel-width meter work?',
@@ -66,7 +68,7 @@ const FAQ = [
     },
     {
         q: 'Can I import my metadata from Yoast SEO or Rank Math?',
-        a: 'Yes. Go to BFU SEO › Tools › Importer to migrate focus keywords, SEO titles, descriptions and canonical URLs in one click. All in One SEO is supported too.',
+        a: 'Yes. The import tool scans Yoast SEO first and shows what it found before copying anything. Supported metadata from Rank Math and All in One SEO can be imported too.',
     },
 ];
 
@@ -91,8 +93,8 @@ const jsonLd = {
             url: PAGE_URL,
             applicationCategory: 'WebApplication',
             applicationSubCategory: 'WordPress plugin',
-            operatingSystem: 'WordPress 5.8+, PHP 7.4+',
-            softwareVersion: '0.0.1',
+            operatingSystem: 'WordPress 6.5+, PHP 7.4+',
+            softwareVersion: '0.6.2',
             sameAs: SEO_WORDPRESS_URL,
             installUrl: SEO_WORDPRESS_URL,
             license: 'https://www.gnu.org/licenses/gpl-2.0.html',
@@ -109,7 +111,7 @@ const jsonLd = {
             '@type': 'BreadcrumbList',
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.rowellblanca.dev' },
-                { '@type': 'ListItem', position: 2, name: 'Plugins', item: 'https://www.rowellblanca.dev/plugins' },
+                { '@type': 'ListItem', position: 2, name: 'WordPress plugins', item: 'https://www.rowellblanca.dev/plugins' },
                 { '@type': 'ListItem', position: 3, name: 'BuildForUser SEO', item: PAGE_URL },
             ],
         },
@@ -128,6 +130,7 @@ export default function BuildForUserSeoPage() {
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
             <PageHero
+                crumbs={[{ href: '/plugins', label: 'WordPress plugins' }, { label: 'BuildForUser SEO' }]}
                 label="Free WordPress plugin · Now on WordPress.org"
                 titleLines={['Your WordPress SEO.', 'Free to install.']}
                 accentLine={1}
@@ -150,7 +153,7 @@ export default function BuildForUserSeoPage() {
                         </a>
                     </div>
                     <ul className="m-0 p-0 list-none flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.08em] text-slate-400">
-                        <li>WP 5.8+</li>
+                        <li>WP 6.5+</li>
                         <li>PHP 7.4+</li>
                         <li>GPLv2</li>
                         <li className="text-amber-400">100% unlocked</li>
@@ -158,8 +161,10 @@ export default function BuildForUserSeoPage() {
                 </div>
             </PageHero>
 
+            <HowItWorks {...SEO_HOW_IT_WORKS} />
+
             {/* Screenshot tour */}
-            <section id="tour" className="scroll-mt-24 bg-brand-ink text-white px-4 sm:px-6 lg:px-10 pb-24 lg:pb-36">
+            <section id="tour" className="scroll-mt-24 bg-brand-ink text-white px-4 sm:px-6 lg:px-10 py-24 lg:py-36">
                 <div className="mx-auto max-w-[1360px] flex flex-col gap-10">
                     <div className="motion-reveal flex flex-wrap items-end justify-between gap-6">
                         <div className="flex flex-col gap-4">

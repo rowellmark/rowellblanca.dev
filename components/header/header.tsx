@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { AnimatedLogo } from "@/components/ui/animated-logo";
 import { IconPhone } from "@tabler/icons-react";
 import { ContactModal } from "@/components/ui/contact-modal";
+import { DesktopNav } from "@/components/header/desktop-nav";
+import { HEADER_NAV } from "@/lib/site-nav";
 
 export default function Header() {
     const [scrolled, setScrolled] = useState(false);
@@ -19,15 +21,6 @@ export default function Header() {
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
-
-    const navs = [
-        { name: 'About', link: '/about' },
-        { name: 'My Work', link: '/mywork' },
-        { name: 'Plugins', link: '/plugins' },
-        { name: 'Case Studies', link: '/case-studies' },
-        { name: 'Blog', link: '/blog' },
-        { name: 'Arcade 🎮', link: '/arcade' },
-    ];
 
     const pathname = usePathname();
 
@@ -128,18 +121,7 @@ export default function Header() {
 
                     {/* Desktop Nav */}
                     <nav aria-label="Main" className="hidden lg:flex items-center gap-4 xl:gap-6">
-                        <ul className="flex items-center gap-4 xl:gap-6">
-                            {navs.map((nav, index) => (
-                                <li key={index}>
-                                    <Link
-                                        href={nav.link}
-                                        className="motion-underline whitespace-nowrap text-[15px] font-medium text-slate-300 hover:text-white transition-colors"
-                                    >
-                                        {nav.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
+                        <DesktopNav />
 
                         {/* ⌘K Trigger Pill */}
                         <button
@@ -175,33 +157,45 @@ export default function Header() {
                     <div className="min-h-full px-4 sm:px-6 pt-6 pb-[calc(2rem+env(safe-area-inset-bottom))] flex flex-col gap-10">
                         <nav aria-label="Mobile">
                             <ul className="m-0 p-0 list-none flex flex-col border-t border-white/10">
-                                {navs.map((nav, i) => {
-                                    const active = pathname === nav.link || pathname?.startsWith(`${nav.link}/`);
-                                    return (
-                                        <li
-                                            key={nav.link}
-                                            className={`border-b border-white/10 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                                                isMobileNavOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-                                            }`}
-                                            style={{ transitionDelay: isMobileNavOpen ? `${60 + i * 45}ms` : '0ms' }}
-                                        >
+                                {HEADER_NAV.map((nav, i) => (
+                                    <li
+                                        key={nav.label}
+                                        className={`border-b border-white/10 py-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                            isMobileNavOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+                                        }`}
+                                        style={{ transitionDelay: isMobileNavOpen ? `${60 + i * 45}ms` : '0ms' }}
+                                    >
+                                        {'items' in nav ? (
+                                            <>
+                                                <p className="m-0 mb-1 font-mono text-xs uppercase tracking-[0.08em] text-slate-500">{nav.label}</p>
+                                                <ul className="m-0 p-0 list-none">
+                                                    {nav.items.map((item) => (
+                                                        <li key={item.href}>
+                                                            <Link
+                                                                href={item.href}
+                                                                onClick={handleMobileMenuClick}
+                                                                aria-current={pathname === item.href ? 'page' : undefined}
+                                                                className="flex items-center gap-3 min-h-[44px] text-lg font-bold tracking-[-0.02em] text-white active:text-amber-400 aria-[current=page]:text-amber-500"
+                                                            >
+                                                                <item.icon size={20} aria-hidden="true" className="shrink-0 text-amber-500" />
+                                                                {item.label}
+                                                            </Link>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </>
+                                        ) : (
                                             <Link
-                                                href={nav.link}
+                                                href={nav.href}
                                                 onClick={handleMobileMenuClick}
-                                                aria-current={active ? 'page' : undefined}
-                                                className="group flex items-center justify-between gap-4 py-4"
+                                                aria-current={pathname === nav.href ? 'page' : undefined}
+                                                className="flex items-center justify-between min-h-[44px] text-2xl font-extrabold tracking-[-0.03em] text-white active:text-amber-400 aria-[current=page]:text-amber-500"
                                             >
-                                                <span className="flex items-baseline gap-4">
-                                                    <span className="font-mono text-xs text-slate-500">{String(i + 1).padStart(2, '0')}</span>
-                                                    <span className={`text-[30px] font-extrabold tracking-[-0.04em] leading-none ${active ? 'text-amber-500' : 'text-white group-active:text-amber-400'}`}>
-                                                        {nav.name}
-                                                    </span>
-                                                </span>
-                                                <span aria-hidden="true" className="text-xl text-slate-500 group-active:translate-x-1 transition-transform">→</span>
+                                                {nav.label} <span aria-hidden="true" className="text-xl text-slate-500">→</span>
                                             </Link>
-                                        </li>
-                                    );
-                                })}
+                                        )}
+                                    </li>
+                                ))}
                             </ul>
                         </nav>
 

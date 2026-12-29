@@ -18,8 +18,6 @@ import { CyberSnakeGame } from '@/components/arcade/cyber-snake-game';
 import { SpaceImpactGame } from '@/components/arcade/space-impact-game';
 import { SpeedRacerGame } from '@/components/interactive/speed-racer-game';
 import { GameShareModal } from '@/components/arcade/game-share-modal';
-import { ProjectEstimator } from '@/components/homepage/project-estimator';
-import { EngagementModels } from '@/components/homepage/engagement-models';
 import { ContactModal } from '@/components/ui/contact-modal';
 import { Share2 } from 'lucide-react';
 import { PageHero, heroChipClass } from '@/components/ui/page-hero';
@@ -127,14 +125,6 @@ export function ArcadeClient() {
         gameId={activeGame}
         gameTitle={GAME_NAMES[activeGame]}
       />
-
-      {/* Estimator & engagement models on the light ground they are designed for */}
-      <div className="bg-brand-bg text-brand-navy rounded-t-[40px]">
-        <div id="project-estimator" className="pt-24 lg:pt-32">
-          <ProjectEstimator />
-        </div>
-        <EngagementModels />
-      </div>
 
       <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
     </div>

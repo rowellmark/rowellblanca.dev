@@ -4,8 +4,6 @@ import { sortFlagship } from "@/lib/flagship";
 import { prisma } from "@/lib/prisma";
 import { FALLBACK_PROJECTS } from "@/lib/fallback-projects";
 import { MyWork } from "@/components/homepage/my-work";
-import { ProjectEstimator } from "@/components/homepage/project-estimator";
-import { EngagementModels } from "@/components/homepage/engagement-models";
 import { PageHero } from "@/components/ui/page-hero";
 import { pageMetadata } from '@/lib/seo';
 import Link from "next/link";
@@ -71,14 +69,6 @@ export default async function MyWorkPage() {
 
             {/* Searchable Full Project Directory with Live Filter HUD */}
             <MyWork notitle="true" />
-
-            {/* Interactive Scope & Architecture Estimator */}
-            <div id="project-estimator" className="border-t border-brand-border pt-24 lg:pt-32">
-                <ProjectEstimator />
-            </div>
-
-            {/* Transparent Engagement Models */}
-            <EngagementModels />
         </div>
     );
 }
