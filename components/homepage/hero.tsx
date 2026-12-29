@@ -136,7 +136,7 @@ export function Hero() {
                     <div className="motion-fade motion-d3 relative hidden lg:block">
                         <ProjectReel />
                         <div className="motion-float absolute left-[-28px] bottom-10 flex items-center gap-3 rounded-full bg-brand-ink/85 backdrop-blur-xl border border-white/10 py-2 pl-2 pr-5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
-                            <Image src="/images/hero/rowell-avatar.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-amber-500" />
+                            <Image src="/images/hero/rowell-portrait-avatar.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-amber-500" />
                             <span className="flex flex-col leading-tight">
                                 <span className="font-bold text-sm">Rowell Mark Blanca</span>
                                 <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">Senior engineer · 12+ yrs</span>

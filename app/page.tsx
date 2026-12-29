@@ -7,6 +7,9 @@ export const metadata: Metadata = {
     alternates: { canonical: "https://www.rowellblanca.dev" },
 };
 
+// Projects and articles come from NeonDB; refresh them every minute.
+export const revalidate = 60;
+
 export default function HomePage() {
     return <Home />;
 }

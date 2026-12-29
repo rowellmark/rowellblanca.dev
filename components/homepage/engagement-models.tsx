@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ContactModal } from "@/components/ui/contact-modal";
 import { SplitText } from "@/components/ui/split-text";
 
@@ -46,7 +47,7 @@ const MODELS = [
   },
 ];
 
-export function EngagementModels() {
+export function EngagementModels({ pricingLink = false }: { pricingLink?: boolean }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
 
@@ -56,19 +57,26 @@ export function EngagementModels() {
   };
 
   return (
-    <section id="services" className="px-4 sm:px-6 lg:px-10 pb-24 lg:pb-40">
+    <section id="engagement" className="px-4 sm:px-6 lg:px-10 pb-24 lg:pb-40">
       <div className="mx-auto max-w-[1360px] flex flex-col gap-16">
         <div className="motion-reveal flex flex-wrap items-end justify-between gap-8">
           <div className="flex flex-col gap-5">
-            <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">(04) — Ways to work together</p>
+            <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">Ways to work together</p>
             <h2 data-inview className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-brand-navy text-[clamp(44px,6.4vw,104px)]">
               <SplitText lines={["Pick your", "engagement."]} />
             </h2>
           </div>
-          <p className="m-0 max-w-[420px] text-brand-slate text-[17px] leading-relaxed">
-            Fixed-scope builds, an embedded fractional engineer, or a focused speed audit. No recruitment fees, payroll
-            taxes or agency bloat.
-          </p>
+          <div className="flex flex-col items-start gap-3 max-w-[420px]">
+            <p className="m-0 text-brand-slate text-[17px] leading-relaxed">
+              Fixed-scope builds, an embedded fractional engineer, or a focused speed audit. No recruitment fees, payroll
+              taxes or agency bloat.
+            </p>
+            {pricingLink && (
+              <Link href="/pricing#project-estimator" className="motion-underline font-semibold text-brand-navy inline-flex items-center min-h-[44px]">
+                Estimate your project →
+              </Link>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-5">

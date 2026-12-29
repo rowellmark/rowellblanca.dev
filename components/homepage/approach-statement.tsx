@@ -13,7 +13,7 @@ export function ApproachStatement() {
         <section className="px-4 sm:px-6 lg:px-10 py-24 sm:py-36 lg:py-48">
             <div className="mx-auto max-w-[1360px] flex flex-wrap gap-12">
                 <h2 className="motion-reveal m-0 flex-[1_1_200px] font-mono text-[13px] font-normal tracking-[0.08em] uppercase text-brand-slate">
-                    (01) — Approach
+                    Approach
                 </h2>
                 <p className="m-0 flex-[999_1_640px] font-bold tracking-[-0.035em] leading-[1.1] text-[clamp(32px,4.4vw,68px)] text-brand-navy">
                     {LINES.map((line) => (

@@ -74,7 +74,7 @@ export function ProofStrip() {
     }, []);
 
     return (
-        <section aria-label="Guarantees" className="px-4 sm:px-6 lg:px-10 py-24 lg:py-40">
+        <div>
             <dl ref={ref} className="mx-auto max-w-[1360px] m-0 grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] border-t border-brand-border">
                 {PROOF.map((item) => (
                     <div
@@ -88,6 +88,6 @@ export function ProofStrip() {
                     </div>
                 ))}
             </dl>
-        </section>
+        </div>
     );
 }

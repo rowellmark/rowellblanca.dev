@@ -5,22 +5,6 @@ import Link from "next/link";
 import { SEO_WORDPRESS_URL } from "@/lib/seo-plugin";
 import { SplitText } from "@/components/ui/split-text";
 import { LoginPreview, SerpPreview } from "@/components/plugins/plugin-previews";
-import { PluginsCta } from "@/components/plugins/plugins-cta";
-
-const SEO_FEATURES = [
-    "Live Google, Facebook & X previews with a 600px title pixel-width meter",
-    "Primary + up to 5 secondary/LSI keyphrase content audit",
-    "Multi-part XML sitemaps, 301/410 redirect manager & CSV import",
-    "llms.txt endpoints for AI search (ChatGPT, Claude, Perplexity, Gemini)",
-    "One-click import from Yoast SEO, Rank Math & All in One SEO",
-];
-
-const LOGIN_FEATURES = [
-    "Branded split-panel login screen replacing the default wp-login.php",
-    "Live logo, background, accent colour & tagline settings — no code",
-    "Secure custom login slug; /wp-login.php returns a 404",
-    "Shares the BuildForUser Dashboard admin menu & UI shell",
-];
 
 const SEO_PLUGIN_HREF = "/plugins/buildforuser-seo";
 
@@ -49,19 +33,6 @@ function useLoginCustomizerHref() {
     return href;
 }
 
-function FeatureList({ items }: { items: string[] }) {
-    return (
-        <ul className="m-0 p-0 list-none flex flex-col border-t border-white/10">
-            {items.map((item) => (
-                <li key={item} className="flex gap-3.5 py-3.5 border-b border-white/10 text-[15px] leading-snug text-slate-300">
-                    <span aria-hidden="true" className="text-amber-500">—</span>
-                    {item}
-                </li>
-            ))}
-        </ul>
-    );
-}
-
 export function PluginsShowcase() {
     const loginHref = useLoginCustomizerHref();
 
@@ -70,7 +41,7 @@ export function PluginsShowcase() {
             <div className="mx-auto max-w-[1360px] flex flex-col gap-14 lg:gap-16">
                 <div className="motion-reveal flex flex-wrap items-end justify-between gap-8">
                     <div className="flex flex-col gap-5">
-                        <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">(03) — WordPress plugins</p>
+                        <p className="m-0 font-mono text-[13px] tracking-[0.08em] uppercase text-brand-slate">WordPress plugins</p>
                         <h2 data-inview className="m-0 font-extrabold tracking-[-0.05em] leading-[0.95] text-brand-navy text-[clamp(44px,6.4vw,104px)]">
                             <SplitText lines={["Plugins I", "build & maintain."]} />
                         </h2>
@@ -103,7 +74,6 @@ export function PluginsShowcase() {
                             </p>
                         </div>
                         <SerpPreview />
-                        <FeatureList items={SEO_FEATURES} />
                         <a href={SEO_WORDPRESS_URL} target="_blank" rel="noopener noreferrer" className="motion-btn relative z-[2] inline-flex min-h-[52px] items-center justify-center gap-3 self-start rounded-full bg-amber-500 px-6 font-bold text-brand-ink hover:bg-amber-400">Get it on WordPress.org <span aria-hidden="true">↗</span></a>
                         <Link
                             href={SEO_PLUGIN_HREF}
@@ -129,7 +99,6 @@ export function PluginsShowcase() {
                             </p>
                         </div>
                         <LoginPreview />
-                        <FeatureList items={LOGIN_FEATURES} />
                         <Link
                             href={loginHref}
                             aria-label="Know more about Login Customizer"
@@ -139,8 +108,6 @@ export function PluginsShowcase() {
                         </Link>
                     </article>
                 </div>
-
-                <PluginsCta />
             </div>
 
         </section>

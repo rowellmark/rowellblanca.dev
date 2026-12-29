@@ -23,7 +23,6 @@ import {
 import { ContactModal } from "@/components/ui/contact-modal";
 import { ProjectEstimator } from "@/components/homepage/project-estimator";
 import { EngagementModels } from "@/components/homepage/engagement-models";
-import { SpeedRacerGame } from "@/components/interactive/speed-racer-game";
 import { PortfolioCard, PortfolioProject } from "@/components/ui/portfolio-card";
 
 const DEFAULT_WP_PROJECTS: PortfolioProject[] = [
@@ -529,9 +528,6 @@ export function UkWpLandingClient() {
 
       {/* Transparent Engagement Models */}
       <EngagementModels />
-
-      {/* Interactive Speed Racer Game */}
-      <SpeedRacerGame />
 
       {/* Contact Modal Trigger */}
       <ContactModal isOpen={isContactModalOpen} onClose={() => setIsContactModalOpen(false)} />

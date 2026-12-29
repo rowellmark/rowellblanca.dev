@@ -4,6 +4,7 @@ import { IconBrandGithub, IconBrandLinkedin, IconBrandFacebook, IconBrandInstagr
 import { FooterBibleVerse } from "@/components/ui/footer-bible-verse";
 import { LetsBuildCta } from "@/components/footer/lets-build-cta";
 import { FloatingStack } from "@/components/ui/floating-stack";
+import { FOOTER_NAV } from "@/lib/site-nav";
 
 export default function Footer() {
     const currentYear = new Date().getFullYear();
@@ -12,19 +13,6 @@ export default function Footer() {
         { title: 'LinkedIn', icon: IconBrandLinkedin, url: 'https://www.linkedin.com/in/rowell-blanca/' },
         { title: 'Facebook', icon: IconBrandFacebook, url: 'https://www.facebook.com/itsmrrowrow' },
         { title: 'Instagram', icon: IconBrandInstagram, url: 'https://www.instagram.com/its.mr.row/' },
-    ];
-
-    const navLinks = [
-        { href: '/about', label: 'About' },
-        { href: '/mywork', label: 'My Work' },
-        { href: '/case-studies', label: 'Case Studies' },
-        { href: '/plugins', label: 'Plugins' },
-        { href: '/blog', label: 'Blog' },
-        { href: '/hire-uk-react-developer', label: 'Hire a Next.js developer' },
-        { href: '/hire-uk-wordpress-developer', label: 'Hire a WordPress developer' },
-        { href: '/arcade', label: 'Arcade 🎮', highlight: true },
-        { href: '/contact', label: 'Contact' },
-        { href: '/privacy', label: 'Privacy' },
     ];
 
     return (
@@ -44,7 +32,7 @@ export default function Footer() {
             <div className="mx-auto px-4 sm:px-6 lg:px-10 max-w-[1360px] py-10 sm:py-12">
                 
                 {/* Top Row: Brand Info + Navigation */}
-                <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-8 pb-8 border-b border-white/10">
+                <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-16 pb-10 border-b border-white/10">
                     
                     {/* Brand Info */}
                     <div className="flex items-center gap-3.5 shrink-0">
@@ -61,20 +49,20 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    {/* Navigation Links with generous breathing room and no cramped line wraps */}
-                    <nav className="flex flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-0 lg:gap-y-2.5 text-sm font-medium text-slate-400">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className={`inline-flex items-center min-h-[40px] lg:min-h-0 whitespace-nowrap transition-colors duration-200 ${
-                                    link.highlight
-                                        ? 'motion-underline text-amber-400 hover:text-amber-300 font-bold'
-                                        : 'motion-underline hover:text-white'
-                                }`}
-                            >
-                                {link.label}
-                            </Link>
+                    <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-3 gap-x-10 lg:gap-x-20 gap-y-10 text-sm">
+                        {FOOTER_NAV.map(({ title, links }) => (
+                            <div key={title} className="flex flex-col gap-3">
+                                <h2 className="m-0 font-mono text-xs font-normal uppercase tracking-[0.08em] text-slate-500">{title}</h2>
+                                <ul className="m-0 p-0 list-none flex flex-col">
+                                    {links.map((link) => (
+                                        <li key={link.href}>
+                                            <Link href={link.href} className="motion-underline inline-flex items-center min-h-[40px] lg:min-h-[34px] font-medium text-slate-300 hover:text-white transition-colors">
+                                                {link.label}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         ))}
                     </nav>
                 </div>

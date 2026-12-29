@@ -151,7 +151,7 @@ export function CommandPalette({ defaultOpen = false }: { defaultOpen?: boolean 
         if (el) {
           el.scrollIntoView({ behavior: 'smooth' });
         } else {
-          router.push('/#project-estimator');
+          router.push('/pricing#project-estimator');
         }
       },
     },
