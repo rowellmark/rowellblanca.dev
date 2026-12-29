@@ -11,6 +11,7 @@ import {
     siTailwindcss,
     siVercel,
     siMysql,
+    siRust,
     type SimpleIcon,
 } from "simple-icons";
 
@@ -28,6 +29,7 @@ const STACK: SimpleIcon[] = [
     siTailwindcss,
     siVercel,
     siMysql,
+    siRust,
 ];
 
 function StackRun({ hidden }: { hidden?: boolean }) {

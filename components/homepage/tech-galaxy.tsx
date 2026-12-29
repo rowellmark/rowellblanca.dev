@@ -15,6 +15,7 @@ import {
     siJavascript,
     siGit,
     siSass,
+    siRust,
     siGithub,
     type SimpleIcon,
 } from "simple-icons";
@@ -24,7 +25,7 @@ import { AnimatedLogo } from "@/components/ui/animated-logo";
 const ORBITS: { size: number; duration: number; reverse?: boolean; icons: SimpleIcon[] }[] = [
     { size: 40, duration: 28, icons: [siReact, siNextdotjs, siTypescript, siNodedotjs] },
     { size: 68, duration: 44, reverse: true, icons: [siWordpress, siPhp, siTailwindcss, siPrisma, siPostgresql, siGithub] },
-    { size: 96, duration: 64, icons: [siVercel, siMysql, siNeon, siJavascript, siGit, siSass] },
+    { size: 96, duration: 64, icons: [siVercel, siMysql, siNeon, siJavascript, siGit, siSass, siRust] },
 ];
 
 // Dark brand marks (Next.js, Vercel, MySQL, PHP…) get lost on the dark sky; draw those white.

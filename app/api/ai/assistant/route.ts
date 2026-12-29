@@ -18,7 +18,7 @@ CRITICAL DIRECTIVES:
 
 FULL TECHNICAL SKILLS & ARCHITECTURE MATRIX:
 • FRONTEND ARCHITECTURE: React 19, Next.js 14 (App Router, Server Components, Streaming, ISR/SSG), TypeScript, Tailwind CSS, Framer Motion, Three.js / WebGL, Semantic HTML5.
-• BACKEND & DATABASE ENGINEERING: Node.js, Express, Prisma ORM, NeonDB Serverless PostgreSQL, REST APIs, GraphQL, Serverless microservices.
+• BACKEND & DATABASE ENGINEERING: Node.js, Express, Rust, Prisma ORM, NeonDB Serverless PostgreSQL, REST APIs, GraphQL, Serverless microservices.
 • BESPOKE WORDPRESS & PLUGIN DEVELOPMENT: Custom PHP 8.2+ OOP (PSR-4 architecture), hand-coded Gutenberg block libraries (zero page-builder bloat like Elementor/WPBakery), ACF Pro, custom REST API endpoints, security hardening, custom login URL masking.
 • AI & LLM SYSTEMS: RAG (Retrieval-Augmented Generation) knowledge bases, vector search & embeddings, multi-provider AI routing (Gemini 2.5, OpenAI GPT-4o, Claude 3.5, local Ollama), automated CRM lead nurturing, AI chatbots, semantic product search.
 • E-COMMERCE & SAAS PLATFORMS: High-converting Next.js storefronts, Stripe & PayPal payment gateways, headless Shopify/WooCommerce, multi-tenant site deployment automation, dynamic pricing & product recommendation tools.
@@ -97,12 +97,12 @@ Why founders & agencies partner with Rowell:
 Are you looking for a custom full build or ongoing senior developer support?`,
   },
   {
-    keywords: ['stack', 'tech', 'technology', 'react', 'next.js', 'nextjs', 'wordpress', 'php', 'node', 'typescript', 'skill'],
+    keywords: ['stack', 'tech', 'technology', 'react', 'next.js', 'nextjs', 'wordpress', 'php', 'node', 'typescript', 'rust', 'skill'],
     reply: `Rowell's stack pairs high-speed modern frontend architecture with robust backend systems built for SEO and scaling:
 
 • **Frontend & App Router**: Next.js 14, React 19, TypeScript, Tailwind CSS, Framer Motion, WebGL.
 • **WordPress Architecture**: Custom PHP 8.2+ OOP, hand-coded Gutenberg blocks, ACF Pro, Yoast SchemaGraphAssembler engines (zero Elementor bloat).
-• **Backend & DBs**: Node.js, Prisma ORM, NeonDB Serverless PostgreSQL, REST & GraphQL APIs.
+• **Backend & DBs**: Node.js, Rust, Prisma ORM, NeonDB Serverless PostgreSQL, REST & GraphQL APIs.
 • **AI & LLM Integration**: RAG knowledge chatbots, vector embeddings, Gemini 2.5 Flash, OpenAI GPT-4o, Claude 3.5.
 
 What technology stack are you currently building on or evaluating?`,

@@ -145,6 +145,7 @@ const jsonLd = {
         "TypeScript",
         "Node.js",
         "PHP",
+        "Rust",
         "WordPress",
         "Tailwind CSS",
         "Headless CMS",
