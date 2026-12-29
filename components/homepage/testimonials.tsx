@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useId, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ExternalLink, Star } from 'lucide-react';
 import Image from 'next/image';
 
@@ -28,7 +28,7 @@ export interface TestimonialsSectionProps {
   className?: string;
 }
 
-// Longer reviews get a wide card, cut to a few lines until opened.
+// Longer reviews get a wide card.
 const LONG_QUOTE = 420;
 
 const getPhotoUrl = (avatarUrl?: string) => {
@@ -39,8 +39,6 @@ const getPhotoUrl = (avatarUrl?: string) => {
 };
 
 function TestimonialCard({ item, dark, long = false }: { item: TestimonialItem; dark: boolean; long?: boolean }) {
-  const [open, setOpen] = useState(false);
-  const quoteId = useId();
   const name = item.name || item.author;
   const photo = getPhotoUrl(item.avatarUrl);
   const rating = item.rating || 5;
@@ -59,27 +57,7 @@ function TestimonialCard({ item, dark, long = false }: { item: TestimonialItem; 
         ))}
       </div>
 
-      <div className="flex flex-col items-start gap-2">
-        <blockquote
-          id={quoteId}
-          className={`m-0 whitespace-pre-line leading-relaxed ${long ? 'text-[17px]' : 'text-base'} ${long && !open ? 'line-clamp-6' : ''}`}
-        >
-          {/* Run paragraphs together while cut short, so the preview isn't spent on blank lines. */}
-          {long && !open ? item.quote.trim().replace(/\s+/g, ' ') : item.quote.trim()}
-        </blockquote>
-        {long && (
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={quoteId}
-            onClick={() => setOpen(!open)}
-            className={`motion-underline inline-flex items-center min-h-[44px] font-semibold cursor-pointer ${accent}`}
-          >
-            {open ? 'Show less' : 'Read full review'}
-            <span className="sr-only"> from {name}</span>
-          </button>
-        )}
-      </div>
+      <blockquote className={`m-0 whitespace-pre-line leading-relaxed ${long ? 'text-[17px]' : 'text-base'}`}>{item.quote.trim()}</blockquote>
 
       <figcaption className={`mt-auto pt-5 border-t flex items-center gap-3.5 ${dark ? 'border-white/10' : 'border-brand-border'}`}>
         <span className="relative h-12 w-12 rounded-full overflow-hidden shrink-0 grid place-items-center bg-amber-500 text-brand-ink font-extrabold">
@@ -172,7 +150,7 @@ export function TestimonialsSection({
         ) : (
           <div className="flex flex-col gap-5">
             {long.length > 0 && (
-              <ul className={`m-0 p-0 list-none grid items-start gap-5 ${long.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+              <ul className={`m-0 p-0 list-none grid gap-5 ${long.length > 1 ? 'lg:grid-cols-2' : ''}`}>
                 {long.map((t, i) => (
                   <li key={t.id ?? i} className="motion-reveal">
                     <TestimonialCard item={t} dark={dark} long />
