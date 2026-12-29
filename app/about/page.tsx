@@ -62,7 +62,7 @@ export default function AboutPage() {
         },
         {
             label: "Backend & Database",
-            items: ["Node.js (Express)", "PHP (Laravel, WordPress)", "PostgreSQL", "NeonDB", "Prisma ORM", "MySQL", "Redis", "REST & GraphQL APIs"],
+            items: ["Node.js (Express)", "PHP (Laravel, WordPress)", "Rust", "PostgreSQL", "NeonDB", "Prisma ORM", "MySQL", "Redis", "REST & GraphQL APIs"],
         },
         {
             label: "DevOps & Cloud Tools",
