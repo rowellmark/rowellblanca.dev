@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { ExternalLink, Star } from 'lucide-react';
 import Image from 'next/image';
 
@@ -28,7 +28,7 @@ export interface TestimonialsSectionProps {
   className?: string;
 }
 
-// Longer reviews get a wide card.
+// Longer reviews get a wide card, and on phones are cut to a few lines until opened.
 const LONG_QUOTE = 420;
 
 const getPhotoUrl = (avatarUrl?: string) => {
@@ -39,6 +39,8 @@ const getPhotoUrl = (avatarUrl?: string) => {
 };
 
 function TestimonialCard({ item, dark, long = false }: { item: TestimonialItem; dark: boolean; long?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const quoteId = useId();
   const name = item.name || item.author;
   const photo = getPhotoUrl(item.avatarUrl);
   const rating = item.rating || 5;
@@ -57,7 +59,28 @@ function TestimonialCard({ item, dark, long = false }: { item: TestimonialItem; 
         ))}
       </div>
 
-      <blockquote className={`m-0 whitespace-pre-line leading-relaxed ${long ? 'text-[17px]' : 'text-base'}`}>{item.quote.trim()}</blockquote>
+      <div className="flex flex-col items-start gap-2">
+        <blockquote
+          id={quoteId}
+          className={`m-0 whitespace-pre-line leading-relaxed ${long ? 'text-[17px]' : 'text-base'} ${
+            long && !open ? 'max-sm:whitespace-normal max-sm:line-clamp-6' : ''
+          }`}
+        >
+          {item.quote.trim()}
+        </blockquote>
+        {long && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={quoteId}
+            onClick={() => setOpen(!open)}
+            className={`sm:hidden motion-underline inline-flex items-center min-h-[44px] font-semibold cursor-pointer ${accent}`}
+          >
+            {open ? 'Show less' : 'Read full review'}
+            <span className="sr-only"> from {name}</span>
+          </button>
+        )}
+      </div>
 
       <figcaption className={`mt-auto pt-5 border-t flex items-center gap-3.5 ${dark ? 'border-white/10' : 'border-brand-border'}`}>
         <span className="relative h-12 w-12 rounded-full overflow-hidden shrink-0 grid place-items-center bg-amber-500 text-brand-ink font-extrabold">
