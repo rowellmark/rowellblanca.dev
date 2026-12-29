@@ -9,7 +9,7 @@ export function ServicesGrid() {
                 <SectionHead
                     label="Services"
                     title="What I can build for you."
-                    lead="One senior engineer from the first plan to launch and beyond. Pick a service to see the work behind it."
+                    lead="One senior engineer from the first plan to launch and beyond. Pick a service to see how I work and what is included."
                 />
                 <ul className="m-0 p-0 list-none grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
                     {SERVICES.map(({ href, label, description, icon: Icon }) => (
@@ -24,7 +24,7 @@ export function ServicesGrid() {
                                     <h3 className="m-0 mt-2 text-2xl font-extrabold tracking-[-0.03em] leading-tight">{label}</h3>
                                     <p className="m-0 text-brand-slate leading-relaxed">{description}</p>
                                     <span className="mt-auto pt-3 font-semibold group-hover:text-amber-700 transition-colors">
-                                        See the work <span aria-hidden="true">→</span>
+                                        Learn more <span aria-hidden="true">→</span>
                                     </span>
                                 </Link>
                             </li>

@@ -48,11 +48,11 @@ export function PluginsShowcase() {
                     </div>
                     <div className="flex flex-col items-start gap-4 max-w-[420px]">
                         <p className="m-0 text-brand-slate text-[17px] leading-relaxed">
-                            Hand-coded WordPress plugins from the BuildForUser suite — fast, dependency-light, and with every
-                            feature unlocked.
+                            Hand-coded WordPress plugins from the BuildForUser suite — SEO, page building, forms, leads,
+                            live chat, migrations and media.
                         </p>
                         <Link href="/plugins" className="motion-underline font-semibold text-brand-navy inline-flex items-center min-h-[44px]">
-                            Browse all plugins →
+                            Browse all WordPress plugins →
                         </Link>
                     </div>
                 </div>
@@ -64,13 +64,13 @@ export function PluginsShowcase() {
                         <Link href={SEO_PLUGIN_HREF} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-[1] rounded-[inherit]" />
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <span className="font-mono text-xs uppercase tracking-[0.08em] text-amber-400">SEO · Now on WordPress.org</span>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">WP 5.8+ · PHP 7.4+ · GPLv2</span>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">WP 6.5+ · PHP 7.4+ · GPLv2</span>
                         </div>
                         <div className="flex flex-col gap-3">
                             <h3 className="m-0 text-[clamp(30px,3vw,44px)] font-extrabold tracking-[-0.04em] leading-none">BuildForUser SEO</h3>
                             <p className="m-0 text-slate-300 text-[17px] leading-relaxed max-w-[520px]">
                                 All-in-one WordPress SEO engine with live multi-platform SERP previews, multi-keyword
-                                auditing, XML sitemaps and 301 redirects — no paywalls or license gates.
+                                auditing, XML sitemaps and 301 redirects in one free plugin.
                             </p>
                         </div>
                         <SerpPreview />

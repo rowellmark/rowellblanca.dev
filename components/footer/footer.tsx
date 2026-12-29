@@ -49,7 +49,7 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    <nav aria-label="Footer" className="grid grid-cols-2 sm:grid-cols-3 gap-x-10 lg:gap-x-20 gap-y-10 text-sm">
+                    <nav aria-label="Footer" className="grid grid-cols-2 md:grid-cols-4 gap-x-8 xl:gap-x-16 gap-y-10 text-sm">
                         {FOOTER_NAV.map(({ title, links }) => (
                             <div key={title} className="flex flex-col gap-3">
                                 <h2 className="m-0 font-mono text-xs font-normal uppercase tracking-[0.08em] text-slate-500">{title}</h2>

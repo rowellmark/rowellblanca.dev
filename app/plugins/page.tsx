@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/ui/page-hero';
 import { PluginCatalog } from '@/components/plugins/plugin-catalog';
+import { HowItWorks } from '@/components/plugins/how-it-works';
 import { PluginInquiryButton } from '@/components/plugins/plugin-inquiry-button';
 import { getActiveProjects } from '@/lib/projects';
+import { SUITE_HOW_IT_WORKS } from '@/lib/plugin-products';
 import { pluginsFromProjects } from '@/lib/plugins';
 import { SITE_URL, pageMetadata } from '@/lib/seo';
 
@@ -12,15 +14,15 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = pageMetadata({
   path: '/plugins',
-  title: 'WordPress Plugins by Rowell Mark Blanca',
+  title: 'WordPress Plugins: SEO, CRM, Forms & AI Chat',
   description:
-    'WordPress plugins built and maintained by Rowell Mark Blanca: SEO, JSON-LD schema, an AI chatbot with RAG, a lead CRM and a secure login customizer.',
+    'WordPress plugins built by Rowell Mark Blanca: SEO, a page builder, lead CRM, forms, AI live chat, media offload, site migration and login security.',
   keywords: ['WordPress plugin developer', 'custom WordPress plugins', 'AI WordPress plugin', 'WordPress SEO plugin', 'WordPress CRM plugin'],
 });
 
 const PRINCIPLES = [
-  { title: 'Lean, modern PHP', body: 'Namespaced, PSR-4 autoloaded classes on WordPress hooks and the REST API, with no bundled page builders or heavy frameworks.' },
-  { title: 'Every feature unlocked', body: 'No paywalls, licence gates or upsell banners inside the admin.' },
+  { title: 'Lean, modern PHP', body: 'Namespaced, PSR-4 autoloaded classes on WordPress hooks and the REST API, with no heavy frameworks.' },
+  { title: 'Better together', body: 'Used side by side, the plugins share business details, structured data and lead sources instead of repeating them.' },
   { title: 'Modern admin screens', body: 'Settings and dashboards built as React interfaces where they help, in a shared BuildForUser admin shell.' },
   { title: 'AI with a human in the loop', body: 'AI features keep keys server-side, work with several providers, and leave the final send to a person.' },
 ];
@@ -56,9 +58,9 @@ export default async function PluginsPage() {
 
       <PageHero
         label="WordPress plugins"
-        titleLines={['Plugins I', 'build & maintain.']}
+        titleLines={['WordPress plugins', 'I build & maintain.']}
         accentLine={1}
-        lead="Hand-coded WordPress plugins for SEO, AI, lead management and security: fast, dependency-light, and with every feature unlocked."
+        lead="Hand-coded WordPress plugins for page building, SEO, AI chat, forms, lead management, media, migrations and security. Use one, or run them as a suite."
       >
         <div className="flex flex-wrap items-center justify-between gap-6">
           <dl className="m-0 flex flex-wrap gap-x-10 gap-y-4">
@@ -81,6 +83,10 @@ export default async function PluginsPage() {
           <PluginCatalog plugins={plugins} />
         </div>
       </section>
+
+      <div className="pt-24 lg:pt-32">
+        <HowItWorks {...SUITE_HOW_IT_WORKS} />
+      </div>
 
       <section aria-labelledby="principles" className="px-4 sm:px-6 lg:px-10 py-24 lg:py-32">
         <div className="mx-auto max-w-[1360px] flex flex-col gap-10">

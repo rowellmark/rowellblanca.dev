@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { PortfolioCard, PortfolioProject } from '@/components/ui/portfolio-card';
 import { PluginCard } from '@/components/plugins/plugin-card';
-import { STANDALONE_PLUGINS, pluginFromProject } from '@/lib/plugins';
+import { SEO_PLUGIN_CARD, pluginFromProject } from '@/lib/plugins';
 import { Globe, Package, Sparkles, Code2, Search, X, Filter } from 'lucide-react';
 
 interface TabProps {
@@ -100,7 +100,7 @@ export function Tab({ nav }: TabProps) {
     const pluginProjects = filteredProjects.filter((p) => isPlugin(p));
     // The standalone SEO plugin has no project row; show it whenever plugins are in scope and no search is narrowing.
     const showStandalone = !searchQuery.trim() && ['All', 'Wordpress', 'Wordpress Plugins'].includes(activeTab);
-    const pluginCards = [...(showStandalone ? STANDALONE_PLUGINS : []), ...pluginProjects.map(pluginFromProject)];
+    const pluginCards = [...(showStandalone ? [SEO_PLUGIN_CARD] : []), ...pluginProjects.map(pluginFromProject)];
 
     return (
         <div className="space-y-8">

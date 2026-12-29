@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { pluginAnchor, type PluginEntry } from '@/lib/plugins';
 import { PluginPreviewFor } from '@/components/plugins/plugin-previews';
@@ -21,7 +22,12 @@ export function PluginCard({ plugin, compact = false }: { plugin: PluginEntry; c
         <h3 className="m-0 text-[clamp(26px,2.6vw,38px)] font-extrabold tracking-[-0.04em] leading-none">{plugin.name}</h3>
         <p className="m-0 text-slate-300 text-[16px] leading-relaxed">{plugin.tagline}</p>
       </div>
-      {!compact && <PluginPreviewFor kind={plugin.preview} />}
+      {!compact && plugin.preview && <PluginPreviewFor kind={plugin.preview} />}
+      {!compact && plugin.image && (
+        <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white">
+          <Image src={plugin.image} alt={`${plugin.name} screen in the WordPress admin`} fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover object-top" />
+        </div>
+      )}
       {plugin.features.length > 0 && (
         <ul className="m-0 p-0 list-none flex flex-col border-t border-white/10">
           {plugin.features.slice(0, compact ? 3 : 4).map((f) => (
